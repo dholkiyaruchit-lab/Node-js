@@ -1,11 +1,20 @@
 import express from "express";
+
 import httpError from "./middleware/HttpError.js";
-import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+
+import authRoute from "./routes/auth.route.js"
+import profileRoute from "./routes/profile.route.js"
+import passport from "./config/passport.js";
+
+import session from "express-session"
+import dotenv from "dotenv";
 
 dotenv.config({ path: "./.env" });
 
 const app = express();
+app.use(passport.initialize());
+app.use(passport.session());
 app.use(express.json());
 app.set("view engine", "ejs");
 
