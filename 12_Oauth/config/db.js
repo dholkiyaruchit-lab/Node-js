@@ -6,7 +6,8 @@ async function connectDB(){
         console.log("DB Connected");
         return connect;
     } catch (error) {
-        console.log(error.message)
+        console.log(error);
+        throw new Error(error.message);
     }
 }
 export default connectDB;

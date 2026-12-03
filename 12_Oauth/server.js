@@ -13,6 +13,13 @@ import dotenv from "dotenv";
 dotenv.config({ path: "./.env" });
 
 const app = express();
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || "local-development-session-secret",
+    resave: false,
+    saveUninitialized: false,
+  }),
+);
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(express.json());
@@ -21,6 +28,9 @@ app.set("view engine", "ejs");
 app.get("/", (req, res) => {
   res.render("home");
 });
+
+app.use("/auth", authRoute);
+app.use("/profile", profileRoute);
 
 app.use((req, res, next) => {
   return next(new httpError("requested route not found", 404));
