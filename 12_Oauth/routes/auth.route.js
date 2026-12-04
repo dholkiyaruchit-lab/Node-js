@@ -18,5 +18,15 @@ router.get(
     res.redirect("/profile");
   },
 );
+router.get("/logout", (req, res, next) => {
+  req.logout((err) => {
+    if (err) {
+      next(new HttpError(err.message, 500));
+    }
+  });
+
+  res.redirect("/")
+});
+
 
 export default router;
