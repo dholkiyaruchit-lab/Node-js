@@ -2,15 +2,14 @@ import express from "express";
 import dotenv from "dotenv";
 import connectDB from "./src/shared/config/db.js";
 import httpError from "./src/shared/middleware/HttpError.js";
-
+import UserRoute from "./src/features/user/user.route.js";
 
 dotenv.config({ path: "./.env" });
 
 const app = express();
 
-
 app.use(express.json());
-
+app.use("/user",UserRoute);
 app.get("/", (req, res) => {
   res.json("hello from server");
 });
