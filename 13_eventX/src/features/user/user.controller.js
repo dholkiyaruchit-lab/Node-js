@@ -1,5 +1,6 @@
 import userModel from "./user.model.js";
 import httpError from "../../shared/middleware/HttpError.js";
+
 const registerUser = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
@@ -14,6 +15,29 @@ const registerUser = async (req, res, next) => {
       success: true,
       message: "user added successfully",
       newUser,
+    });
+  } catch (error) {
+    return next(new httpError(error.message, 500));
+  }
+};
+const login = async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+
+    const user = await userModel.findByCredential(email, password);
+
+    if (!user) {
+      next(new httpError("unable to login", 400));
+    }
+
+    const token = await user.generateAuthToken();
+
+
+    res.status(200).json({
+      success: true,
+      message: "user logged in successfully",
+      user,
+      token,
     });
   } catch (error) {
     return next(new httpError(error.message, 500));
