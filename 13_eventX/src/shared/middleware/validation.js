@@ -1,9 +1,16 @@
-import {z} from "zod";
+import registerSchema from "../../features/user/user.valid.js";
+import httpError from "./HttpError.js";
 
-const validate = z.object({
-    name:z.string(),
-    email:z.string(),
-    password:z.string().minLength(6).maxLength(50),
-})
+const validate = (schema) => async function (email,password) {
+    try {
+        const {error} = schema.validate(req.body);
 
+         if(error){
+            return next(new httpError(error.details[0].message));
+         }
+     
+    } catch (error) {
+        throw new Error(error.message);
+    }
+}
 export default validate;

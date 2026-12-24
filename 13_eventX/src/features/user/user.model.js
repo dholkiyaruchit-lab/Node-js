@@ -28,6 +28,20 @@ const userSchema = new mongoose.Schema(
         },
       },
     ],
+    role: {
+      type: String,
+      enum: ["customer", "admin", "organizer", "staff"],
+      default: "customer",
+    },
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+    isActive: {
+      type: String,
+      enum: ["active", "inactive", "disabled"],
+      default: "active",
+    },
   },
   {
     timestamps: true,
@@ -65,21 +79,20 @@ userSchema.methods.generateAuthToken = async function () {
   try {
     const user = this;
     const token = jwt.sign(
-      {_id:user._id.toString()},
+      { _id: user._id.toString() },
       process.env.JWT_SECRET,
-      {expireIn:"7d"},
+      { expireIn: "7d" },
     );
-    if(!token){
-      throw new Error("failed to generate auth token")
+    if (!token) {
+      throw new Error("failed to generate auth token");
     }
-    user.tokens = user.tokens.concat({token});
+    user.tokens = user.tokens.concat({ token });
     await user.save();
     return token;
   } catch (error) {
-     throw new Error(error.message);
+    throw new Error(error.message);
   }
-}
-
+};
 
 const userModel = mongoose.model("user", userSchema);
 export default userModel;
