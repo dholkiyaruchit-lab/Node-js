@@ -2,6 +2,29 @@
 
 A Node.js, Express, and MongoDB REST API for faculty management, authentication, and attendance tracking.
 
+Live Link : https://practical-exam-gthr.onrender.com
+video Link : https://drive.google.com/file/d/168o6DD0_KFHcwbaY2TA7T95QfFylOVNi/view?usp=drive_link
+
+<img width="1515" height="1030" alt="Screenshot 2026-12-30 150656" src="https://github.com/user-attachments/assets/73879bd8-8234-4196-9fca-5920d8280c72" />
+
+<img width="1512" height="1021" alt="Screenshot 2026-12-30 150753" src="https://github.com/user-attachments/assets/19ac1829-9fd3-4163-9f87-436d42d26968" />
+
+<img width="1522" height="1023" alt="Screenshot 2026-12-30 150923" src="https://github.com/user-attachments/assets/2c25166e-9918-4a8a-9891-132b198c94d3" />
+
+<img width="1520" height="1020" alt="Screenshot 2026-12-30 151122" src="https://github.com/user-attachments/assets/72d54892-2bf5-46a4-bbf6-46b4e3cc3e89" />
+
+<img width="1518" height="1025" alt="Screenshot 2026-12-30 171909" src="https://github.com/user-attachments/assets/7696419d-d2e8-4d0f-8390-8f226411183b" />
+
+<img width="1526" height="1025" alt="Screenshot 2026-12-30 172134" src="https://github.com/user-attachments/assets/95eb7670-be8c-4faa-af09-d38472d12481" />
+
+<img width="1530" height="1021" alt="Screenshot 2026-12-30 171635" src="https://github.com/user-attachments/assets/647972fa-9d06-4df7-b479-4cb610775516" />
+
+<img width="1547" height="1022" alt="Screenshot 2026-12-30 165404" src="https://github.com/user-attachments/assets/cbb6d984-f3f4-4d2d-b194-3a8315fae11e" />
+
+<img width="1178" height="998" alt="Screenshot 2026-12-29 161424" src="https://github.com/user-attachments/assets/3738d8e3-4671-410a-8dc0-ba0def744788" />
+
+<img width="1327" height="1035" alt="Screenshot 2026-12-29 161438" src="https://github.com/user-attachments/assets/2478891b-e57a-42dd-86dd-34c06d25ff96" />
+
 ## Requirements
 
 - Node.js
