@@ -6,7 +6,7 @@ const checkRoles =
       if (!req.faculty) {
         return next(new httpError("please authenticate", 400));
       }
-      if (!Roles.includes(req.Employee.Role)) {
+      if (!Roles.includes(req.faculty.Role)) {
         return next(new httpError("forbidden access denied", 403));
       }
       next();
